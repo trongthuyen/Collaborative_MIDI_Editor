@@ -1,0 +1,10 @@
+export { TRACK_NEON_COLORS, TRACK_SURFACE_COLORS } from './colors';
+export const TRACK_WIDTH = 120;
+export const MIN_TRACK_WIDTH = 64;
+export const TIME_UNIT_HEIGHT = 32;
+export const NOTE_RADIUS = 16;
+export const HEADER_HEIGHT = 40;
+export const LABEL_WIDTH = 50;
+export const MIN_ZOOM = 0.25;
+export const MAX_ZOOM = 4.0;
+export const PLAYHEAD_HEIGHT = 3;

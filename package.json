@@ -1,0 +1,26 @@
+{
+  "name": "ama-midi",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "yarn turbo dev",
+    "build": "yarn turbo build",
+    "lint": "yarn turbo lint",
+    "test": "yarn turbo test",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:rebuild": "docker compose build --no-cache && docker compose up -d",
+    "db:generate": "yarn --cwd apps/api drizzle-kit generate:pg",
+    "db:migrate": "yarn --cwd apps/api drizzle-kit push:pg",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\""
+  },
+  "packageManager": "yarn@1.22.22",
+  "devDependencies": {
+    "prettier": "^3.3.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  }
+}

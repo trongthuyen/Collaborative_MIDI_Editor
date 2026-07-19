@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Quicksand', 'Poppins', system-ui, sans-serif;
+  background: linear-gradient(180deg, #0e0e24 0%, #06060f 50%, #0a0a1e 100%);
+  color: #f0e6ff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Neon Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a1e;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #ff2d95);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c084fc, #ff69b4);
+}
+
+/* ── Canvas defaults ── */
+canvas {
+  display: block;
+}
+
+/* ── Neon Selection ── */
+::selection {
+  background-color: rgba(168, 85, 247, 0.4);
+  color: #fff;
+}
+
+/* ── Neon Focus Ring ── */
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(0, 229, 255, 0.5),
+    0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+/* ── Animated Gradient Background ── */
+@keyframes amaBgShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ama-bg-animated {
+  background: linear-gradient(270deg, #0e0e24, #0a0a1e, #12122e, #0e0e24);
+  background-size: 400% 400%;
+  animation: amaBgShift 8s ease infinite;
+}
+
+/* ── Neon Text Glow ── */
+.neon-text-pink {
+  text-shadow:
+    0 0 7px #ff2d95,
+    0 0 20px #ff2d9588,
+    0 0 40px #ff2d9544;
+}
+.neon-text-cyan {
+  text-shadow:
+    0 0 7px #00e5ff,
+    0 0 20px #00e5ff88,
+    0 0 40px #00e5ff44;
+}
+.neon-text-purple {
+  text-shadow:
+    0 0 7px #a855f7,
+    0 0 20px #a855f788,
+    0 0 40px #a855f744;
+}
+.neon-text-yellow {
+  text-shadow:
+    0 0 7px #ffd700,
+    0 0 20px #ffd70088,
+    0 0 40px #ffd70044;
+}
+.neon-text-green {
+  text-shadow:
+    0 0 7px #39ff14,
+    0 0 20px #39ff1488,
+    0 0 40px #39ff1444;
+}
+
+/* ── Hop Button ── */
+.ama-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ama-btn:active {
+  transform: scale(0.95);
+}
+.ama-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.ama-btn:hover::after {
+  transform: translateX(100%);
+}
+
+/* ── Hop Input / Select ── */
+.ama-input {
+  background: #0e0e24;
+  border: 1.5px solid #1e1e4a;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: #f0e6ff;
+  font-family: 'Quicksand', 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  transition: all 0.25s ease;
+}
+.ama-input:focus {
+  border-color: #a855f7;
+  box-shadow:
+    0 0 0 3px rgba(168, 85, 247, 0.15),
+    0 0 16px rgba(168, 85, 247, 0.2);
+}
+.ama-input::placeholder {
+  color: #7b7ba688;
+}
