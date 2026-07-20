@@ -1,14 +1,12 @@
 # AMA-MIDI
 
-A collaborative piano roll editor for making MIDI sequences together in real time. Built for fun, not for suits.
+A collaborative piano roll editor for making MIDI sequences together in real time.
 
 ## What it does
 
 - Draw notes on a piano roll grid, drag them around, edit them
 - Work together with others in real time (WebSocket + Redis)
-- Listen to your sequence play back (Web Audio API)
-- Get AI suggestions for what note to add next
-- Dark neon UI because... why not
+- Dark neon UI
 
 ## Getting started
 
@@ -62,3 +60,16 @@ Auth is JWT with optional 2FA. Notes have a unique (song, track, time) constrain
 ## Environment
 
 See `apps/api/.env.example`. The defaults work for local dev.
+
+## In future
+
+- Share read/write/maintainer/owner permissions with collaborators/guests
+- View diff song versions
+- SSO auth
+- Migrate the note_events table to another database (e.g. QuestDB, InfluxDB,...)
+- Support adding an audio file to test the soundtrack song
+- Track contributed via note_events & Redis
+- Allow to fix the length of a song (duration -independent on notes' length,be currently always 300s)
+- AI suggestion
+  - upload an audio file, detect all notes for soundtrack via AI
+- Export soundtrack file

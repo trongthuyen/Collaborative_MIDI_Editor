@@ -6,6 +6,7 @@ The backend - Express server with Postgres, Redis, and Socket.IO.
 
 ```bash
 cp .env.example .env
+yarn db:generate
 yarn db:migrate
 yarn dev        # starts on :4000
 ```
